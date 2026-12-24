@@ -465,12 +465,13 @@
 </section>
 <section id="news-preview" class="container news-preview">
   <h2 class="section-title">Новости <span>и полезные материалы</span></h2>
-  <p class="news-intro">Практические советы по ремонту телевизоров и бытовой электроники, разбор неисправностей и рекомендации мастерской.</p>
-  <div class="grid news-grid" id="news-preview-list">
-    <article class="card news-card"><span class="news-kicker">ПОЛЕЗНОЕ</span><h3>Как понять, что телевизору нужна диагностика</h3><p>Разбираем первые признаки неисправностей и объясняем, когда лучше обратиться в мастерскую.</p><a class="news-link" href="news/">Читать материалы →</a></article>
-    <article class="card news-card"><span class="news-kicker">РЕМОНТ</span><h3>Почему пропадает изображение, хотя звук есть</h3><p>Один из частых симптомов неисправности телевизора — рассказываем о возможных причинах.</p><a class="news-link" href="news/">Читать материалы →</a></article>
-    <article class="card news-card"><span class="news-kicker">СОВЕТ МАСТЕРА</span><h3>Что важно знать перед ремонтом телевизора</h3><p>Какие сведения о модели и симптомах помогут быстрее провести первичную диагностику.</p><a class="news-link" href="news/">Читать материалы →</a></article>
+  <p class="news-intro">Всё о телевизорах — понятные советы по эксплуатации, профилактике неисправностей, диагностике и ремонту. Практический опыт мастерской без сложных терминов.</p>
+  <div class="grid news-grid" id="news-preview-list" aria-live="polite">
+    <article class="card news-card"><h3>Новые материалы готовятся</h3><p>Здесь будут появляться свежие советы, технические разборы и рекомендации мастера. Опубликованные статьи останутся доступны в архиве.</p><a class="news-link" href="news/">Перейти ко всем материалам →</a></article>
   </div>
+  <script>
+  (async()=>{const root=document.getElementById('news-preview-list');try{const r=await fetch('news/feed.json',{cache:'no-store'});if(!r.ok)throw new Error('feed');const items=await r.json();if(!Array.isArray(items)||!items.length)return;const sorted=items.filter(x=>x&&x.title&&x.url).sort((a,b)=>(Date.parse(b.date)||0)-(Date.parse(a.date)||0)).slice(0,3);if(!sorted.length)return;root.innerHTML='';for(const item of sorted){const card=document.createElement('article');card.className='card news-card';const h=document.createElement('h3');h.textContent=item.title;card.appendChild(h);if(item.date){const time=document.createElement('time');time.dateTime=item.date;time.textContent=new Date(item.date).toLocaleDateString('ru-RU');card.appendChild(time)}if(item.excerpt){const p=document.createElement('p');p.textContent=item.excerpt;card.appendChild(p)}const a=document.createElement('a');a.className='news-link';a.href='news/'+item.url.replace(/^\\//,'');a.textContent='Читать материал →';card.appendChild(a);root.appendChild(card)}}catch(e){console.warn('Не удалось загрузить новости',e)}})();
+  </script>
   <div class="news-more"><a class="btn" href="news/" style="background:var(--accent-gradient)">Все новости и материалы</a></div>
 </section>
 <style>
