@@ -315,6 +315,7 @@
             <li><a href="#reviews">Отзывы</a></li>
             <li><a href="#prices">Цены</a></li>
             <li><a href="#contacts">Контакты</a></li>
+            <li><a href="news/">Новости и полезные материалы</a></li>
         </ul>
     </div>
 </nav>
@@ -462,6 +463,24 @@
         Помимо ремонта телеаппаратуры, мы предлагаем надежный ремонт бытовой техники в Армавире с предоставлением гарантии на все выполненные работы. Сервис «Армавиртелеремонт» ценит время своих клиентов, поэтому большинство неисправностей наши мастера устраняют непосредственно в день обращения. Честные, фиксированные цены без скрытых переплат, использование надежных комплектующих и вежливый сервис делают нас компанией, которой жители Армавира уверенно доверяют заботу о домашней электронике и уюте своего дома.
     </p>
 </section>
+<section id="news-preview" class="container news-preview">
+  <h2 class="section-title">Новости <span>и полезные материалы</span></h2>
+  <p class="news-intro">Всё о телевизорах — понятные советы по эксплуатации, профилактике неисправностей, диагностике и ремонту. Практический опыт мастерской без сложных терминов.</p>
+  <div class="grid news-grid" id="news-preview-list" aria-live="polite">
+    <article class="card news-card"><h3>Новые материалы готовятся</h3><p>Здесь будут появляться свежие советы, технические разборы и рекомендации мастера. Опубликованные статьи останутся доступны в архиве.</p><a class="news-link" href="news/">Перейти ко всем материалам →</a></article>
+  </div>
+  <script>
+  (async()=>{const root=document.getElementById('news-preview-list');try{const r=await fetch('news/feed.json',{cache:'no-store'});if(!r.ok)throw new Error('feed');const items=await r.json();if(!Array.isArray(items)||!items.length)return;const sorted=items.filter(x=>x&&x.title&&x.url).sort((a,b)=>(Date.parse(b.date)||0)-(Date.parse(a.date)||0)).slice(0,3);if(!sorted.length)return;root.innerHTML='';for(const item of sorted){const card=document.createElement('article');card.className='card news-card';const h=document.createElement('h3');h.textContent=item.title;card.appendChild(h);if(item.date){const time=document.createElement('time');time.dateTime=item.date;time.textContent=new Date(item.date).toLocaleDateString('ru-RU');card.appendChild(time)}if(item.excerpt){const p=document.createElement('p');p.textContent=item.excerpt;card.appendChild(p)}const a=document.createElement('a');a.className='news-link';a.href='news/'+item.url;a.textContent='Читать материал →';card.appendChild(a);root.appendChild(card)}}catch(e){console.warn('Не удалось загрузить новости',e)}})();
+  </script>
+  <div class="news-more"><a class="btn" href="news/" style="background:var(--accent-gradient)">Все новости и материалы</a></div>
+</section>
+<style>
+.news-preview{padding-top:35px;padding-bottom:65px}.news-intro{max-width:760px;margin:-20px auto 30px;text-align:center;color:#64748b}
+.news-card{min-height:230px}.news-card h3{font-size:1.15rem}.news-kicker{display:inline-block;color:var(--accent);font-size:.75rem;font-weight:900;letter-spacing:.08em;margin-bottom:12px}
+.news-card p{color:#64748b;margin-bottom:18px}.news-link{margin-top:auto;color:var(--accent);font-weight:800;text-decoration:none}.news-link:hover{text-decoration:underline}
+.news-more{text-align:center;margin-top:30px}
+</style>
+
 <footer id="contacts">
     <h2 class="section-title">Наши <span>Контакты</span></h2>
     <p>г. Армавир, ул. Туапсинская, 503</p>
@@ -488,6 +507,9 @@
         <p>ИНН: 230208575147</p>
         <p>© 2026 — Армавиртелеремонт</p>
     </div>
+
+
+
 </footer>
     
 <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
