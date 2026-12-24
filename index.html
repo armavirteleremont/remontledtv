@@ -3,6 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-2HG71QDDNN"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-2HG71QDDNN');
+    </script>
     
     <title>Армавиртелеремонт — ремонт LCD/LED телевизоров, ноутбуков и ПК in Армавире</title>
     <meta name="description" content="Профессиональный ремонт LCD и LED телевизоров, ноутбуков, компьютеров и усилителей звука в Армавире. Качественно, с гарантией, доступные цены.">
@@ -522,12 +529,7 @@
         // Блокируем кнопку
         submitBtn.disabled = true;
         submitBtn.innerText = 'Отправка...';
-
-        const botToken = '8723286181:AAH9V7MknpyutDAocpW0Hbnn99WvhMeHJP0';
-        const chatId = '-1003937610148';
-        const textMessage = `🔔 *Новая заявка с сайта!*\n\n👤 *Имя:* ${name}\n📞 *Телефон:* ${phone}\n📝 *Что сломалось:* ${message}`;
-
-        // 1. Формируем задачу для Email (без ожидания её завершения здесь)
+        // Отправляем заявку только на электронную почту.
         const emailPromise = fetch('https://formsubmit.co/ajax/pashor_@mail.ru', {
             method: 'POST',
             headers: { 
@@ -545,21 +547,9 @@
             if (!res.ok) throw new Error('Почта недоступна');
             return res;
         });
-
-        // 2. Формируем задачу для Telegram (без ожидания её завершения здесь)
-        const tgPromise = fetch(`https://api.telegram.org/bot${botToken}/sendMessage`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ chat_id: chatId, text: textMessage, parse_mode: 'Markdown' })
-        }).then(res => {
-            if (!res.ok) throw new Error('Telegram недоступен');
-            return res;
-        });
-
-        try {
-            // ЗАПУСКАЕМ "ГОНКУ" ЗАПРОСОВ И ЖДЕМ ТОЛЬКО ПЕРВОГО УСПЕШНОГО
-            // Как только почта доставит письмо (обычно 0.5 - 1 секунда) - скрипт сразу пойдет дальше!
-            await Promise.any([emailPromise, tgPromise]);
+try {
+                        // Ждём подтверждения отправки письма.
+            await emailPromise;
             
             // Показываем успех мгновенно
             form.reset();
@@ -570,7 +560,7 @@
             ym(109234230, 'reachGoal', 'real_lead_tv');
 
         } catch (error) {
-            // Сработает только в том случае, если упадет вообще ВСЁ (оба сервиса)
+            // Если отправка письма не удалась, сообщаем об ошибке.
             console.error('Оба канала связи недоступны:', error);
             alert('Произошла ошибка при отправке заявки. Пожалуйста, свяжитесь с нами напрямую по телефону: +7 (929) 850-19-93');
         } finally {
