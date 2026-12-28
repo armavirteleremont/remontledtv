@@ -35,7 +35,6 @@
        });
     </script>
     
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
     
     <style>
@@ -82,21 +81,17 @@
         }
         .vk-icon { width: 20px; height: 20px; fill: currentColor; }
 
-        /* Слайдер */
+        /* Главный баннер: чистая карусель изображений без текстовых накладок */
         .hero-slider { height: 500px; width: 100%; overflow: hidden; background: #000; position: relative; }
-        .swiper { width: 100%; height: 100%; }
-        .swiper-slide { display: flex; align-items: center; justify-content: center; position: relative; }
-        .swiper-slide img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.5; }
-        
-        .slide-overlay { 
-            position: relative; z-index: 10; text-align: center; color: #fff; width: 90%; max-width: 1000px; padding: 20px;
+        .hero-slider .swiper { width: 100%; height: 100%; position: relative; }
+        .hero-slider .swiper-wrapper { width: 100%; height: 100%; position: relative; }
+        .hero-slider .swiper-slide {
+            position: absolute; inset: 0; width: 100%; height: 100%;
+            opacity: 0; visibility: hidden; transition: opacity 1s ease;
         }
-        .slide-overlay h1 { 
-            font-size: clamp(2rem, 6vw, 4rem); text-transform: uppercase; font-weight: 900; margin-bottom: 15px;
-            background: var(--accent-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; line-height: 1.1;
-        }
-        .slide-overlay p {
-            font-size: clamp(1rem, 3vw, 1.5rem); font-weight: 400; text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+        .hero-slider .swiper-slide.is-active { opacity: 1; visibility: visible; }
+        .hero-slider .swiper-slide img {
+            display: block; width: 100%; height: 100%; object-fit: cover; opacity: 1;
         }
 
         /* Навигация */
@@ -279,30 +274,12 @@
 </head>
 <body>
 
-<section class="hero-slider">
+<section class="hero-slider" aria-label="Фотографии мастерской">
     <div class="swiper">
         <div class="swiper-wrapper">
-            <div class="swiper-slide">
-                <img src="img/logo.jpg" alt="Главный логотип">
-                <div class="slide-overlay">
-                    <h1>Армавиртелеремонт</h1>
-                    <p>всё что нужно при ремонте lcd, led телевизоров, ноутбуков, компьютеров</p>
-                </div>
-            </div>
-            <div class="swiper-slide">
-                <img src="img/slide2.jpg" alt="Ремонт телевизоров и ПК">
-                <div class="slide-overlay">
-                    <h1>Качественный ремонт</h1>
-                    <p>С гарантией 2 месяца от нашей мастерской</p>
-                </div>
-            </div>
-            <div class="swiper-slide">
-                <img src="img/slide3.jpg" alt="Ремонт усилителей">
-                <div class="slide-overlay">
-                    <h1>Профессиональный подход</h1>
-                    <p>Беремся за сложные случаи и сварочные инверторы</p>
-                </div>
-            </div>
+            <div class="swiper-slide is-active"><img src="img/logo.jpg" alt="Армавиртелеремонт"></div>
+            <div class="swiper-slide"><img src="img/slide2.jpg" alt="Ремонт телевизоров и компьютеров"></div>
+            <div class="swiper-slide"><img src="img/slide3.jpg" alt="Ремонт усилителей и электроники"></div>
         </div>
     </div>
 </section>
@@ -522,15 +499,18 @@
 
 </footer>
     
-<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
 <script>
-    // Инициализация слайдера Swiper
-    const swiper = new Swiper('.swiper', { 
-        loop: true, 
-        autoplay: { delay: 4000, disableOnInteraction: false }, 
-        effect: 'fade',
-        fadeEffect: { crossFade: true }
-    });
+    // Надёжная карусель баннера без зависимости от внешних библиотек.
+    (() => {
+        const slides = Array.from(document.querySelectorAll('.hero-slider .swiper-slide'));
+        if (slides.length < 2) return;
+        let active = 0;
+        window.setInterval(() => {
+            slides[active].classList.remove('is-active');
+            active = (active + 1) % slides.length;
+            slides[active].classList.add('is-active');
+        }, 5000);
+    })();
 
     // Мини-галерея в карточке услуг (без сторонних библиотек)
     document.querySelectorAll('[data-gallery]').forEach(function(gallery) {
